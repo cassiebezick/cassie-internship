@@ -33,6 +33,10 @@ const HotCollections = () => {
     fetchHotCollections();
   }, []);
 
+  useEffect(() => {
+    instanceRef.current?.update();
+  }, [collections, instanceRef]);
+
   return (
     <section id="section-collections" className="no-bottom">
       <div className="container">
@@ -43,8 +47,13 @@ const HotCollections = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
+
+          <div ref={sliderRef} className="keen-slider">
           {collections.map((collection) => (
-            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={collection.id}>
+            <div 
+              className="keen-slider__slide" 
+              key={collection.id}
+            >
               <div className="nft_coll">
                 <div className="nft_wrap">
                   <Link to="/item-details">
@@ -74,6 +83,8 @@ const HotCollections = () => {
               </div>
             </div>
           ))}
+          </div>
+
         </div>
       </div>
     </section>
