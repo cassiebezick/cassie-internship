@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import axios from "axios";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
@@ -14,6 +15,26 @@ const HotCollections = () => {
       perView: 4,
       spacing: 16,
     },
+     breakpoints: {
+    "(max-width: 991px)": {
+      slides: {
+        perView: 3,
+        spacing: 16,
+      },
+    },
+    "(max-width: 767px)": {
+      slides: {
+        perView: 2,
+        spacing: 12,
+      },
+    },
+    "(max-width: 479px)": {
+      slides: {
+        perView: 1,
+        spacing: 12,
+      },
+    },
+  },
   });
 
   async function fetchHotCollections() {
@@ -40,6 +61,7 @@ const HotCollections = () => {
   return (
     <section id="section-collections" className="no-bottom">
       <div className="container">
+        
         <div className="row">
           <div className="col-lg-12">
             <div className="text-center">
@@ -84,6 +106,24 @@ const HotCollections = () => {
             </div>
           ))}
           </div>
+          <div className="hot-collections__navigation">
+          
+          <button
+            type="button"
+            aria-label="Previous collection"
+            onClick={() => instanceRef.current?.prev()}
+          >
+            <FaChevronLeft />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Next collection"
+            onClick={() => instanceRef.current?.next()}
+          >
+            <FaChevronRight />
+          </button>
+        </div>
 
         </div>
       </div>
